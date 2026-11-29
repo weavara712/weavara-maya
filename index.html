@@ -566,7 +566,24 @@ COLL.forEach(function(c){
     });
   }
 });
-function byId(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
+// ===== CUSTOM PRODUCT DETAILS =====
+var CUSTOM_PRODUCTS = {
+  'TR-01': {
+    en: 'Rangkaat Mushru / Mushroom Silk Saree with Sona (Gold) Zari',
+    hi: 'रंगकट मशरू / मशरूम सिल्क साड़ी सोना (गोल्ड) ज़री के साथ',
+    price: 4499
+  }
+};
+
+PRODUCTS.forEach(function(p) {
+  var custom = CUSTOM_PRODUCTS[p.id];
+  if (custom) {
+    p.en = custom.en;
+    p.hi = custom.hi;
+    p.price = custom.price;
+  }
+});
+  function byId(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
 function inColl(slug){ return PRODUCTS.filter(function(p){return p.coll===slug;}); }
 function collOf(slug){ for(var i=0;i<COLL.length;i++) if(COLL[i].slug===slug) return COLL[i]; return null; }
 
