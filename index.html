@@ -112,7 +112,17 @@ img{max-width:100%;display:block}
 .tile:hover img{transform:scale(1.04)}
 .tile h3{font-size:26px}
 .tile .go{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--maroon)}
-.pcard{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pcard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  height: 100%;
+}
+
+.pcard .btn {
+  margin-top: auto;
+}
 .pcard .im{display:block;aspect-ratio:3/4;overflow:hidden;background:var(--beige);border:1px solid var(--beige)}
 .pcard .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
 .pcard:hover .im img{transform:scale(1.04)}
