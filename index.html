@@ -579,10 +579,14 @@ var CUSTOM_PRODUCTS = {
 
 PRODUCTS.forEach(function(p) {
   var custom = CUSTOM_PRODUCTS[p.id];
+
   if (custom) {
     p.en = custom.en;
     p.hi = custom.hi;
     p.price = custom.price;
+
+    if (custom.colEn) p.colEn = custom.colEn;
+    if (custom.colHi) p.colHi = custom.colHi;
   }
 });
   function byId(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
